@@ -17,3 +17,18 @@ config.private.js
 
 # Logs
 *.log
+# Node modules
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# API secrets
+secrets/
+*.key
+*.pem
+
+# Logs
+*.log
