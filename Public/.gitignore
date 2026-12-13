@@ -1,22 +1,3 @@
-
-# Environment
-.env
-.env.*
-!.env.example
-
-# Node modules
-node_modules/
-
-# API keys and secrets
-secrets/
-*.key
-*.pem
-
-# Private configuration
-config.private.js
-
-# Logs
-*.log
 # Node modules
 node_modules/
 
