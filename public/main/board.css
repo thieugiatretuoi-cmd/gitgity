@@ -1,0 +1,351 @@
+/* ================= TRANG BẢN ĐỒ ĐỒ VẬT ================= */
+
+.board-page {
+    min-height: 100vh;
+    padding: 25px clamp(15px, 4vw, 60px) 60px;
+
+    background-color: #fff9ec;
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent 0px,
+            transparent 34px,
+            rgba(160, 140, 100, 0.15) 35px,
+            transparent 36px),
+        radial-gradient(rgba(230, 120, 30, 0.12) 2px, transparent 3px);
+    background-size: 100% 100%, 28px 28px;
+}
+
+/* HEADER */
+
+.board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hello {
+    font-weight: bold;
+    font-size: 17px;
+    color: #1b1b1b;
+}
+
+.tiny-link {
+    padding: 8px 16px;
+    background: #1b1b1b;
+    color: #ffe9a8;
+    font-weight: bold;
+    font-size: 15px;
+    text-decoration: none;
+    transform: rotate(-1deg);
+    border-radius: 4px;
+}
+
+.tiny-link:hover {
+    background: #e8420a;
+    color: white;
+}
+
+/* TIÊU ĐỀ */
+
+.board-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(38px, 5vw, 68px);
+    text-align: center;
+    color: #1b1b1b;
+    text-shadow: 3px 3px 0 #ffffff;
+    margin-bottom: 30px;
+}
+
+.board-title span {
+    color: #e8420a;
+    display: inline-block;
+    transform: rotate(-2deg);
+}
+
+/* THANH CÔNG CỤ */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding: 18px;
+
+    background: #ffffff;
+    border: 4px solid #1b1b1b;
+    border-radius: 8px;
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.25);
+}
+
+.toolbar input,
+.toolbar select {
+    flex: 1 1 180px;
+    height: 48px;
+    padding: 8px 14px;
+
+    background: #f3f1ea;
+    border: 3px solid #333;
+    border-radius: 6px;
+    font-family: 'Comic Neue', cursive;
+    font-size: 17px;
+    font-weight: bold;
+    outline: none;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: #16d829;
+    background: white;
+}
+
+.taken-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #1b1b1b;
+}
+
+.taken-toggle input {
+    width: 22px;
+    height: 22px;
+    accent-color: #16d829;
+}
+
+.ghost-btn {
+    height: 48px;
+    padding: 0 22px;
+
+    background: #1b1b1b;
+    color: #ffe9a8;
+    border: 3px solid #1b1b1b;
+    border-radius: 6px;
+    font-family: 'Bangers', cursive;
+    font-size: 20px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.ghost-btn:hover {
+    background: #16d829;
+    color: #1b1b1b;
+}
+
+/* FORM ĐĂNG ĐỒ */
+
+.post-card {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    padding: 28px 30px;
+
+    background: #ffffff;
+    border: 4px solid #1b1b1b;
+    border-radius: 8px;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.3);
+    transform: rotate(0.4deg);
+}
+
+.post-card h2,
+.items-section h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #1b1b1b;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.post-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.post-card input,
+.post-card select {
+    width: 100%;
+    height: 48px;
+    padding: 8px 14px;
+
+    background: #f3f1ea;
+    border: 3px solid #333;
+    border-radius: 6px;
+    font-family: 'Comic Neue', cursive;
+    font-size: 17px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.post-card input:focus,
+.post-card select:focus {
+    border-color: #16d829;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(22, 216, 41, 0.25);
+}
+
+.post-card .submit-btn {
+    margin-top: 18px;
+    height: 58px;
+}
+
+/* DANH SÁCH ĐỒ VẬT */
+
+.items-section {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.item-card {
+    padding: 20px;
+
+    background: #ffffff;
+    border: 4px solid #1b1b1b;
+    border-radius: 8px;
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.25);
+    transition: 0.15s;
+}
+
+.item-card:hover {
+    transform: translateY(-4px) rotate(-0.5deg);
+}
+
+.item-card.taken {
+    background: #e8e6e0;
+    opacity: 0.75;
+}
+
+.item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.item-title {
+    font-size: 21px;
+    font-weight: bold;
+    color: #1b1b1b;
+    line-height: 1.25;
+}
+
+.item-card.taken .item-title {
+    text-decoration: line-through;
+}
+
+.item-emoji {
+    font-size: 34px;
+}
+
+.item-desc {
+    margin-top: 8px;
+    font-size: 16px;
+    color: #555;
+}
+
+.item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.tag {
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 2px solid #1b1b1b;
+    border-radius: 20px;
+    background: #ffe9a8;
+}
+
+.tag.cat {
+    background: #d6f0c4;
+}
+
+.tag.taken-tag {
+    background: #ffd3d3;
+}
+
+.item-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    gap: 10px;
+}
+
+.item-owner {
+    font-size: 15px;
+    font-weight: bold;
+    color: #777;
+}
+
+.take-btn {
+    padding: 9px 18px;
+
+    background: #16d829;
+    color: #1b1b1b;
+    border: 3px solid #1b1b1b;
+    border-radius: 6px;
+    font-family: 'Comic Neue', cursive;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 3px 4px 0 #168c1b;
+    transition: 0.15s;
+}
+
+.take-btn:hover {
+    background: #65ff65;
+    transform: translateY(-2px);
+}
+
+.take-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* TRỐNG */
+
+.empty-msg {
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    color: #999;
+    margin-top: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .post-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .toolbar input,
+    .toolbar select {
+        flex: 1 1 100%;
+    }
+
+    .board-header {
+        flex-direction: column;
+    }
+}

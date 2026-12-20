@@ -56,9 +56,98 @@ const userSchema = new mongoose.Schema(
 
 const User = mongoose.model('User', userSchema);
 
+// Đồ vật cho tặng miễn phí
+const CATEGORIES = ['Đồ ăn', 'Đồ dùng', 'Quần áo', 'Sách vở', 'Đồ điện tử', 'Khác'];
+
+const itemSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true, trim: true, maxlength: 100 },
+    description: { type: String, trim: true, maxlength: 500, default: '' },
+    category: { type: String, required: true, enum: CATEGORIES },
+    area: { type: String, required: true, trim: true, maxlength: 80 },
+    owner: { type: String, required: true, trim: true },
+    taken: { type: Boolean, default: false }, // đã được nhận chưa
+  },
+  { timestamps: true }
+);
+
+const Item = mongoose.model('Item', itemSchema);
+
 // ---------- Routes ----------
 app.get('/api/users', (req, res) => {
   res.json({ message: 'API is working' });
+});
+
+// Danh sách đồ vật: ?category=&area=&q=&taken=false
+app.get('/api/items', async (req, res, next) => {
+  try {
+    const filter = {};
+    if (req.query.category) filter.category = String(req.query.category);
+    if (req.query.area) filter.area = new RegExp(String(req.query.area).trim(), 'i');
+    if (req.query.q) filter.title = new RegExp(String(req.query.q).trim(), 'i');
+    if (req.query.taken === 'false') filter.taken = false;
+
+    const items = await Item.find(filter).sort({ createdAt: -1 }).limit(200);
+    res.json({ success: true, items });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Đăng đồ vật cho tặng
+app.post('/api/items', async (req, res, next) => {
+  try {
+    const { title = '', description = '', category = '', area = '', owner = '' } = req.body || {};
+    const clean = {
+      title: String(title).trim(),
+      description: String(description).trim(),
+      category: String(category).trim(),
+      area: String(area).trim(),
+      owner: String(owner).trim(),
+    };
+
+    if (!clean.title || !clean.category || !clean.area || !clean.owner) {
+      return res.status(400).json({
+        success: false,
+        message: 'Điền đủ tên đồ, danh mục, khu vực và tên người đăng nha!',
+      });
+    }
+    if (!CATEGORIES.includes(clean.category)) {
+      return res.status(400).json({ success: false, message: 'Danh mục không hợp lệ!' });
+    }
+
+    const item = await Item.create(clean);
+    res.status(201).json({ success: true, message: 'Đã đăng lên bản đồ!', item });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Đánh dấu đồ vật đã được nhận / bỏ đánh dấu
+app.patch('/api/items/:id/taken', async (req, res, next) => {
+  try {
+    const taken = Boolean(req.body && req.body.taken);
+    const item = await Item.findByIdAndUpdate(
+      req.params.id,
+      { taken },
+      { new: true }
+    );
+    if (!item) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy món đồ này!' });
+    }
+    res.json({
+      success: true,
+      message: taken ? 'Đã đánh dấu món đồ được nhận!' : 'Đã mở lại món đồ!',
+      item,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Danh mục có sẵn (cho frontend render select)
+app.get('/api/categories', (req, res) => {
+  res.json({ success: true, categories: CATEGORIES });
 });
 
 app.post('/api/register', async (req, res, next) => {

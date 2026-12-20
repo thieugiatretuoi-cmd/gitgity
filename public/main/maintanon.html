@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WasteLess - Bản đồ đồ vật cho tặng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <main class="board-page">
+    <!-- THANH TRÊN -->
+    <header class="board-header">
+      <div class="brand">
+        <span class="brand-mark">♻</span>
+        WasteLess
+      </div>
+      <div class="header-right">
+        <span id="hello" class="hello"></span>
+        <a class="tiny-link" href="../public/index.html">Đăng xuất</a>
+      </div>
+    </header>
+
+    <h1 class="board-title">BẢN ĐỒ <span>ĐỒ VẬT CHO TẶNG</span></h1>
+
+    <!-- THANH CÔNG CỤ: tìm + lọc -->
+    <section class="toolbar">
+      <input type="text" id="searchName" placeholder="🔍 Tên đồ vật...">
+      <input type="text" id="searchArea" placeholder="📍 Khu vực (VD: ở suncity, quận vinhomes)">
+      <select id="filterCategory">
+        <option value="">Tất cả danh mục</option>
+      </select>
+      <label class="taken-toggle">
+        <input type="checkbox" id="onlyAvailable" checked> Chỉ đồ chưa được nhận
+      </label>
+      <button type="button" id="refreshBtn" class="ghost-btn">TẢI LẠI</button>
+    </section>
+
+    <!-- ĐĂNG ĐỒ MỚI -->
+    <section class="post-card">
+      <h2>ĐĂNG ĐỒ CHO TẶNG</h2>
+      <form id="itemForm">
+        <div class="post-grid">
+          <div class="field">
+            <label for="itemTitle">Tên đồ vật</label>
+            <input type="text" id="itemTitle" placeholder="VD: Cốp cơm còn nóng" required>
+          </div>
+          <div class="field">
+            <label for="itemCategory">Danh mục</label>
+            <select id="itemCategory" required></select>
+          </div>
+          <div class="field">
+            <label for="itemArea">Khu vực</label>
+            <input type="text" id="itemArea" placeholder="VD: đường` vinstreet , TP.suncity" required>
+          </div>
+          <div class="field">
+            <label for="itemOwner">Người đăng</label>
+            <input type="text" id="itemOwner" placeholder="Tên bạn" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="itemDesc">Mô tả (không bắt buộc)</label>
+          <input type="text" id="itemDesc" placeholder="Tình trạng, cách nhận đồ...">
+        </div>
+        <button type="submit" class="submit-btn">ĐĂNG LÊN BẢN ĐỒ</button>
+        <p class="message" id="itemMessage"></p>
+      </form>
+    </section>
+
+    <!-- DANH SÁCH ĐỒ VẬT -->
+    <section class="items-section">
+      <h2>TÌM ĐỒ MIỄN PHÍ</h2>
+      <div id="itemList" class="item-grid"></div>
+      <p id="emptyMsg" class="empty-msg">Chưa có món nào ở đây cả. Hãy là người đầu tiên rải đồ lên bản đồ! 🍱</p>
+    </section>
+  </main>
+
+  <script src="board.js"></script>
+</body>
+</html>
