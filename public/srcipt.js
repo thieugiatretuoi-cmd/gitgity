@@ -1,10 +1,15 @@
-async function login() {
-  const username = document.querySelector("#name")?.value.trim();
-  const password = document.querySelector("#password")?.value;
-  const message = document.querySelector("#message");
-  const button = document.querySelector("#loginForm .submit-btn");
+// Tiện ích chung: lấy phần tử theo selector CSS
+function $(selector) {
+  return document.querySelector(selector);
+}
 
-  message.textContent = "Đang kiểm tra túi đồ ăn...";
+async function login() {
+  const username = $("#name")?.value.trim();
+  const password = $("#password")?.value;
+  const message = $("#message");
+  const button = $("#loginForm .submit-btn");
+
+  message.textContent = "Đang kiểm tra...";
   message.className = "message";
   button.disabled = true;
 
@@ -20,6 +25,9 @@ async function login() {
 
     message.textContent = data.message;
     message.className = "message success";
+    // Lưu tên đăng nhập và chuyển sang trang chính
+    localStorage.setItem("wasteless_user", data.username);
+    setTimeout(() => { window.location.href = "main/maintanon.html"; }, 600);
   } catch (error) {
     message.textContent = error.message;
     message.className = "message error";
@@ -29,27 +37,27 @@ async function login() {
 }
 
 async function register() {
-  const username = document.querySelector("#username")?.value.trim();
-  const email = document.querySelector("#email")?.value.trim();
-  const confirmEmail = document.querySelector("#email_confirm")?.value.trim();
-  const password = document.querySelector("#password")?.value;
-  const confirmPassword = document.querySelector("#password_confirm")?.value;
-  const message = document.querySelector("#message");
-  const button = document.querySelector("#registerForm .submit-btn");
+  const username = $("#username")?.value.trim();
+  const email = $("#email")?.value.trim();
+  const confirmEmail = $("#email_confirm")?.value.trim();
+  const password = $("#password")?.value;
+  const confirmPassword = $("#password_confirm")?.value;
+  const message = $("#message");
+  const button = $("#registerForm .submit-btn");
 
   if (email !== confirmEmail) {
-    message.textContent = "Hai email lệch nhau như bún bò và bánh mì.";
+    message.textContent = "Hai email chưa giống nhau, bạn kiểm tra lại nhé!";
     message.className = "message error";
     return;
   }
 
   if (password !== confirmPassword) {
-    message.textContent = "Hai mật khẩu không khớp. Tỉnh táo lên nha!";
+    message.textContent = "Hai mật khẩu chưa khớp, thử lại nha!";
     message.className = "message error";
     return;
   }
 
-  message.textContent = "Đang mở hẻm đăng ký...";
+  message.textContent = "Đang tạo tài khoản...";
   message.className = "message";
   button.disabled = true;
 
@@ -63,7 +71,7 @@ async function register() {
 
     if (!response.ok) throw new Error(data.message || "Đăng ký thất bại.");
 
-    message.textContent = "Đăng ký xong! Giờ thì ghé thăm bản đồ nhé.";
+    message.textContent = "Đăng ký xong! Ghé đăng nhập để vào bản đồ nhé.";
     message.className = "message success";
   } catch (error) {
     message.textContent = error.message;
@@ -90,3 +98,4 @@ async function readJsonResponse(response) {
     );
   }
 }
+

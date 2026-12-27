@@ -1,0 +1,192 @@
+/* ================= TRANG BẢN ĐỒ ĐIỂM TRAO ĐỔI THỰC PHẨM ================= */
+
+.map-wrap {
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    background: #f3f1ea;
+    border: 4px solid #1b1b1b;
+    border-radius: 8px;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.map-box {
+    width: 100%;
+    height: min(60vh, 520px);
+    min-height: 320px;
+    z-index: 0;
+}
+
+.result-count {
+    max-width: 1100px;
+    margin: 0 auto 14px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 17px;
+    color: #333;
+}
+
+/* Nhãn "Chỉ điểm đang mở cửa" không bị xuống dòng trên màn hình rộng */
+.toolbar .taken-toggle {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/* GHIM TRÊN BẢN ĐỒ */
+
+.place-marker {
+    background: transparent;
+    border: none;
+}
+
+.place-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: #ffe9a8;
+    border: 3px solid #1b1b1b;
+    border-radius: 50%;
+    font-size: 18px;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+    transform: translateY(-4px);
+}
+
+.place-popup {
+    min-width: 190px;
+    font-family: 'Comic Neue', cursive;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.place-popup strong {
+    font-size: 16px;
+}
+
+.place-popup p {
+    margin: 4px 0;
+}
+
+.place-popup .popup-type {
+    font-weight: bold;
+    color: #555;
+}
+
+.place-popup .popup-hours {
+    font-size: 14px;
+    color: #444;
+}
+
+.place-popup .popup-foods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 4px 0;
+}
+
+.place-popup .popup-food {
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #d6f0c4;
+    border: 2px solid #1b1b1b;
+    border-radius: 14px;
+}
+
+.place-popup .popup-link {
+    display: inline-block;
+    margin-top: 4px;
+    font-weight: bold;
+    color: #e8420a;
+    text-decoration: none;
+    border-bottom: 2px dashed #e8420a;
+}
+
+/* THẺ ĐIỂM TRONG DANH SÁCH */
+
+.place-card .place-type {
+    display: inline-block;
+    margin-top: 10px;
+    background: #cfe8ff;
+}
+
+.place-hours {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #444;
+}
+
+.tag.food {
+    background: #ffd9c7;
+}
+
+.place-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dir-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background: #ffe9a8;
+    box-shadow: 3px 4px 0 #c98a1e;
+}
+
+.dir-btn:hover {
+    background: #fff3c4;
+}
+
+/* FORM THÊM ĐIỂM */
+
+.add-place summary {
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+    font-family: 'Bangers', cursive;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: #1b1b1b;
+}
+
+.add-place summary::-webkit-details-marker {
+    display: none;
+}
+
+.add-place[open] summary {
+    margin-bottom: 18px;
+}
+
+.days-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.day-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #f3f1ea;
+    border: 3px solid #333;
+    border-radius: 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.post-card .day-chip input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #16d829;
+    box-shadow: none;
+}
+
+@media (max-width: 700px) {
+    .place-actions {
+        width: 100%;
+    }
+}

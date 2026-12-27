@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteLess - Bản đồ điểm trao đổi thực phẩm</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Bangers&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="board.css">
+    <link rel="stylesheet" href="foodmap.css">
+  </head>
+  <body>
+    <main class="board-page">
+      <!-- THANH TRÊN -->
+      <header class="board-header">
+        <div class="brand">
+          <span class="brand-mark">♻</span>
+          WasteLess
+        </div>
+        <div class="header-right">
+          <span id="hello" class="hello"></span>
+          <a class="tiny-link" href="maintanon.html">🎁 Đồ cho tặng</a>
+          <a class="tiny-link" href="../index.html">Đăng xuất</a>
+        </div>
+      </header>
+
+      <h1 class="board-title">BẢN ĐỒ <span>ĐIỂM TRAO ĐỔI THỰC PHẨM</span></h1>
+
+      <!-- BỘ LỌC -->
+      <section class="toolbar">
+        <input type="text" id="placeSearch"
+          placeholder="🔍 Tên điểm, địa chỉ, thực phẩm...">
+        <select id="placeType">
+          <option value>Tất cả loại điểm</option>
+          <option value="tu_lanh_chia_se">🧊 Tủ lạnh chia sẻ</option>
+          <option value="phat_do_an">🍱 Điểm phát thực phẩm</option>
+          <option value="cho_gia_re">🛒 Chợ giá rẻ</option>
+          <option value="kho_thuc_pham">📦 Kho thực phẩm chia sẻ</option>
+        </select>
+        <label class="taken-toggle">
+          <input type="checkbox" id="openNow"> Chỉ điểm đang mở cửa
+        </label>
+        <button type="button" id="locateBtn" class="ghost-btn">📍 GẦN
+          TÔI</button>
+        <button type="button" id="refreshBtn" class="ghost-btn">TẢI LẠI</button>
+      </section>
+      <p class="message" id="mapMessage"></p>
+      <p id="resultCount" class="result-count"></p>
+
+      <!-- BẢN ĐỒ -->
+      <section class="map-wrap">
+        <div id="map" class="map-box" role="region"
+          aria-label="Bản đồ các điểm trao đổi thực phẩm"></div>
+      </section>
+
+      <!-- DANH SÁCH ĐIỂM -->
+      <section class="items-section">
+        <h2>DANH SÁCH ĐIỂM TRAO ĐỔI</h2>
+        <div id="placeList" class="item-grid"></div>
+        <p id="placeEmpty" class="empty-msg">Chưa có điểm nào. Hãy thêm điểm
+          trao đổi đầu tiên ở bên dưới nhé! 🗺️</p>
+      </section>
+
+      <!-- THÊM ĐIỂM MỚI -->
+      <details class="post-card add-place">
+        <summary>➕ THÊM ĐIỂM TRAO ĐỔI MỚI</summary>
+        <form id="placeForm">
+          <div class="post-grid">
+            <div class="field">
+              <label for="placeName">Tên điểm</label>
+              <input type="text" id="placeName"
+                placeholder="VD: Tủ lạnh chia sẻ Bến Nghé" required>
+            </div>
+            <div class="field">
+              <label for="placeTypeNew">Loại điểm</label>
+              <select id="placeTypeNew" required>
+                <option value="tu_lanh_chia_se">🧊 Tủ lạnh chia sẻ</option>
+                <option value="phat_do_an">🍱 Điểm phát thực phẩm</option>
+                <option value="cho_gia_re">🛒 Chợ giá rẻ</option>
+                <option value="kho_thuc_pham">📦 Kho thực phẩm chia sẻ</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="placeAddress">Địa chỉ</label>
+            <input type="text" id="placeAddress"
+              placeholder="Số nhà, đường, phường, quận" required>
+          </div>
+          <div class="post-grid">
+            <div class="field">
+              <label for="placeLat">Vĩ độ (lat) — bấm vào bản đồ để tự
+                điền</label>
+              <input type="number" step="any" id="placeLat"
+                placeholder="VD: 10.7769" required>
+            </div>
+            <div class="field">
+              <label for="placeLng">Kinh độ (lng)</label>
+              <input type="number" step="any" id="placeLng"
+                placeholder="VD: 106.7009" required>
+            </div>
+          </div>
+          <div class="field">
+            <label>Ngày mở cửa</label>
+            <div class="days-row">
+              <label class="day-chip"><input type="checkbox" class="day-check"
+                  value="1" checked> T2</label>
+              <label class="day-chip"><input type="checkbox" class="day-check"
+                  value="2" checked> T3</label>
+              <label class="day-chip"><input type="checkbox" class="day-check"
+                  value="3" checked> T4</label>
+              <label class="day-chip"><input type="checkbox" class="day-check"
+                  value="4" checked> T5</label>
+              <label class="day-chip"><input type="checkbox" class="day-check"
+                  value="5" checked> T6</label>
+              <label class="day-chip"><input type="checkbox" class="day-check"
+                  value="6"> T7</label>
+              <label class="day-chip"><input type="checkbox" class="day-check"
+                  value="0"> CN</label>
+            </div>
+          </div>
+          <div class="post-grid">
+            <div class="field">
+              <label for="placeOpen">Giờ mở</label>
+              <input type="time" id="placeOpen" value="08:00">
+            </div>
+            <div class="field">
+              <label for="placeClose">Giờ đóng</label>
+              <input type="time" id="placeClose" value="18:00">
+            </div>
+          </div>
+          <div class="field">
+            <label for="placeFoods">Thực phẩm hiện có (cách nhau bằng dấu
+              phẩy)</label>
+            <input type="text" id="placeFoods"
+              placeholder="VD: Cơm hộp, Rau củ, Bánh mì">
+          </div>
+          <div class="post-grid">
+            <div class="field">
+              <label for="placePhone">Điện thoại liên hệ (không bắt
+                buộc)</label>
+              <input type="text" id="placePhone" placeholder="VD: 0901 234 567">
+            </div>
+            <div class="field">
+              <label for="placeNote">Ghi chú (không bắt buộc)</label>
+              <input type="text" id="placeNote"
+                placeholder="VD: Cần mang túi riêng">
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">THÊM ĐIỂM NÀY</button>
+          <p class="message" id="placeMessage"></p>
+        </form>
+      </details>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="foodmap.js"></script>
+  </body>
+</html>

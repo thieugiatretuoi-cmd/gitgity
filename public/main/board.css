@@ -25,6 +25,14 @@
     margin-bottom: 30px;
 }
 
+/* Logo trong header trang bảng: bỏ position:absolute kế thừa từ style.css
+   để không đè lên các link bên phải */
+.board-header .brand {
+    position: static;
+    padding: 0;
+    font-size: 30px;
+}
+
 .header-right {
     display: flex;
     align-items: center;
